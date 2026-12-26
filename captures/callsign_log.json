@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-26 17:04:45",
+    "callsign": "TEB-ATC",
+    "freq": "162.550",
+    "mode": "NFM",
+    "peak_db": "-48.2",
+    "duration": "147.4s",
+    "file": "captures\\TEB-ATC\\TEB-ATC_162.550MHz_20261226_170445.wav"
+  },
+  {
+    "timestamp": "2026-12-26 16:24:04",
+    "callsign": "TEB-ATC",
+    "freq": "132.850",
+    "mode": "AM",
+    "peak_db": "-39.7",
+    "duration": "55.0s",
+    "file": "captures\\TEB-ATC\\TEB-ATC_132.850MHz_20261226_162404.wav"
+  }
+]
