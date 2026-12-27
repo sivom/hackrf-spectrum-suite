@@ -5,7 +5,10 @@ from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from core.config import BAND_PRESETS, SAFE_AMP
 from core.dsp import parse_sweep_csv, find_all_peaks
-from ui.theme import color_btn, BG_PANEL, ACCENT_CYAN, ACCENT_GREEN, ACCENT_BLUE
+from ui.theme import (
+    color_btn, BG_PANEL, FG_TEXT, FG_MUTED,
+    ACCENT_CYAN, ACCENT_GREEN, ACCENT_AMBER, ACCENT_RED, ACCENT_BLUE
+)
 
 
 class ScannerTab(ttk.Frame):
@@ -25,17 +28,17 @@ class ScannerTab(ttk.Frame):
         ctrl = ttk.LabelFrame(self, text="SPECTRUM SWEEP CONTROLS (SAFE MODE: AMP OFF)", padding=8)
         ctrl.pack(fill="x", pady=4)
 
-        ttk.Label(ctrl, text="Band Preset:", foreground="#38bdf8", font=("Segoe UI", 9, "bold")).grid(row=0, column=0, padx=4, sticky="w")
+        ttk.Label(ctrl, text="Band Preset:", foreground=ACCENT_CYAN, font=("Segoe UI", 9, "bold")).grid(row=0, column=0, padx=4, sticky="w")
         self.preset_var = tk.StringVar(value=list(BAND_PRESETS.keys())[0])
         preset_cb = ttk.Combobox(ctrl, textvariable=self.preset_var, values=list(BAND_PRESETS.keys()), width=36, state="readonly")
         preset_cb.grid(row=0, column=1, padx=4)
         preset_cb.bind("<<ComboboxSelected>>", self._apply_preset)
 
-        ttk.Label(ctrl, text="Start (MHz):", foreground="#fbbf24").grid(row=0, column=2, padx=4)
+        ttk.Label(ctrl, text="Start (MHz):", foreground=ACCENT_AMBER).grid(row=0, column=2, padx=4)
         self.start_var = tk.StringVar(value="88")
         ttk.Entry(ctrl, textvariable=self.start_var, width=8, font=("Consolas", 10, "bold")).grid(row=0, column=3, padx=2)
 
-        ttk.Label(ctrl, text="Stop (MHz):", foreground="#fbbf24").grid(row=0, column=4, padx=4)
+        ttk.Label(ctrl, text="Stop (MHz):", foreground=ACCENT_AMBER).grid(row=0, column=4, padx=4)
         self.stop_var = tk.StringVar(value="108")
         ttk.Entry(ctrl, textvariable=self.stop_var, width=8, font=("Consolas", 10, "bold")).grid(row=0, column=5, padx=2)
 
@@ -48,7 +51,7 @@ class ScannerTab(ttk.Frame):
         peaks_frame = ttk.LabelFrame(self, text="CAPTURED FREQUENCIES IN BAND (SELECT FROM DROPDOWN OR CLICK GRAPH TO PLAY)", padding=6)
         peaks_frame.pack(fill="x", pady=4)
 
-        ttk.Label(peaks_frame, text="Detected Signals:", foreground="#34d399", font=("Segoe UI", 9, "bold")).pack(side="left", padx=4)
+        ttk.Label(peaks_frame, text="Detected Signals:", foreground=ACCENT_GREEN, font=("Segoe UI", 9, "bold")).pack(side="left", padx=4)
         self.captured_var = tk.StringVar(value="Run a sweep to populate all active frequencies...")
         self.captured_cb = ttk.Combobox(peaks_frame, textvariable=self.captured_var, width=54, state="readonly", font=("Consolas", 9, "bold"))
         self.captured_cb.pack(side="left", padx=6)
@@ -66,14 +69,14 @@ class ScannerTab(ttk.Frame):
         self.canvas.mpl_connect("button_press_event", self._on_chart_click)
 
     def _style_axes(self, title):
-        self.ax.set_facecolor("#0f172a")
+        self.ax.set_facecolor("#191c24")
         self.ax.set_title(title, color=ACCENT_CYAN, fontsize=10, fontweight="bold")
-        self.ax.set_xlabel("Frequency (MHz)", color="#cbd5e1", fontsize=9)
-        self.ax.set_ylabel("Power (dB)", color="#cbd5e1", fontsize=9)
-        self.ax.tick_params(colors="#94a3b8", labelsize=8)
+        self.ax.set_xlabel("Frequency (MHz)", color=FG_TEXT, fontsize=9)
+        self.ax.set_ylabel("Power (dB)", color=FG_TEXT, fontsize=9)
+        self.ax.tick_params(colors=FG_MUTED, labelsize=8)
         for spine in self.ax.spines.values():
-            spine.set_color("#334155")
-        self.ax.grid(True, color="#1e293b", linestyle="--", linewidth=0.7)
+            spine.set_color("#3b4252")
+        self.ax.grid(True, color="#262b36", linestyle="--", linewidth=0.7)
 
     def _apply_preset(self, _event=None):
         start, stop, bw = BAND_PRESETS[self.preset_var.get()]
@@ -129,8 +132,8 @@ class ScannerTab(ttk.Frame):
             return
 
         self.ax.clear()
-        self.ax.plot(freqs, powers, color="#38bdf8", linewidth=1.2)
-        self.ax.fill_between(freqs, powers, powers.min(), color="#0284c7", alpha=0.22)
+        self.ax.plot(freqs, powers, color=ACCENT_CYAN, linewidth=1.2)
+        self.ax.fill_between(freqs, powers, powers.min(), color=ACCENT_BLUE, alpha=0.22)
         self._style_axes(f"Sweep: {self.start_var.get()} - {self.stop_var.get()} MHz (Click any peak or use dropdown to play)")
         self.fig.tight_layout()
 
@@ -145,7 +148,7 @@ class ScannerTab(ttk.Frame):
             if snapped in seen_freqs:
                 continue
             seen_freqs.add(snapped)
-            self.ax.plot(f_mhz, p_db, "o", color="#f43f5e", markersize=4.5)
+            self.ax.plot(f_mhz, p_db, "o", color=ACCENT_RED, markersize=4.5)
             label = f"{snapped:8.3f} MHz  |  Peak: {p_db:6.2f} dB  (raw {f_mhz:.3f} MHz)"
             self.dropdown_freq_map[label] = snapped
             dropdown_items.append(label)

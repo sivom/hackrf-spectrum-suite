@@ -5,8 +5,9 @@ from tkinter.scrolledtext import ScrolledText
 from core.runner import HackRFRunner
 from core.player import WavPlayer
 from ui.theme import (
-    apply_theme, color_btn, BG_DARK, BG_PANEL, ACCENT_CYAN,
-    ACCENT_GREEN, ACCENT_AMBER, ACCENT_RED, ACCENT_BLUE
+    apply_theme, color_btn, BG_DARK, BG_PANEL, BG_INPUT, FG_TEXT,
+    ACCENT_CYAN, ACCENT_GREEN, ACCENT_AMBER, ACCENT_RED, ACCENT_BLUE,
+    ACCENT_PURPLE, TROUGH_DARK
 )
 from ui.tab_diagnostics import DiagnosticsTab
 from ui.tab_scanner import ScannerTab
@@ -40,28 +41,32 @@ class HackRFSuiteApp(tk.Tk):
         bar = ttk.LabelFrame(self, text="MASTER CONTROLS (ALWAYS ACTIVE ACROSS ALL TABS)", padding=6)
         bar.pack(fill="x", padx=8, pady=(6, 2))
 
-        color_btn(bar, "⏸ Pause / Resume", self.wav_player.pause_toggle, bg=ACCENT_AMBER, fg="#111827").pack(side="left", padx=3)
+        color_btn(bar, "⏸ Pause / Resume", self.wav_player.pause_toggle, bg=ACCENT_AMBER).pack(side="left", padx=3)
         color_btn(bar, "■ Stop Audio", self._stop_audio_only, bg=ACCENT_RED).pack(side="left", padx=3)
-        color_btn(bar, "🛑 Stop Scan & Unlock USB", self._stop_all, bg="#b91c1c").pack(side="left", padx=3)
+        color_btn(bar, "🛑 Stop Scan & Unlock USB", self._stop_all, bg=ACCENT_RED).pack(side="left", padx=3)
 
-        ttk.Label(bar, text="Vol:", foreground="#34d399", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(10, 2))
+        ttk.Label(bar, text="Vol:", foreground=ACCENT_GREEN, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(8, 2))
         tk.Scale(
             bar, from_=0.0, to=1.5, resolution=0.05, orient="horizontal",
-            variable=self.vol_var, length=100, bg=BG_PANEL, fg="#34d399",
-            troughcolor="#0f172a", activebackground=ACCENT_GREEN, highlightthickness=0, showvalue=False
+            variable=self.vol_var, length=100,
+            bg=ACCENT_GREEN,              # Always-visible Sage Green slider thumb
+            fg=FG_TEXT,
+            troughcolor=TROUGH_DARK,      # Deep slate track
+            activebackground=ACCENT_CYAN, # Soft ice-blue highlight when dragging
+            bd=0, relief="flat", highlightthickness=0, showvalue=False
         ).pack(side="left", padx=2)
 
-        ttk.Label(bar, text="Squelch (dB):", foreground="#fbbf24", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(10, 2))
+        ttk.Label(bar, text="Squelch (dB):", foreground=ACCENT_AMBER, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(10, 2))
         ttk.Spinbox(bar, from_=-95.0, to=0.0, increment=2.0, textvariable=self.squelch_var, width=6).pack(side="left", padx=2)
 
-        ttk.Label(bar, text="LNA:", foreground="#60a5fa", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(8, 2))
+        ttk.Label(bar, text="LNA:", foreground=ACCENT_CYAN, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(8, 2))
         ttk.Spinbox(bar, from_=0, to=40, increment=8, textvariable=self.lna_var, width=4).pack(side="left", padx=2)
 
-        ttk.Label(bar, text="VGA:", foreground="#c084fc", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 2))
+        ttk.Label(bar, text="VGA:", foreground=ACCENT_PURPLE, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(6, 2))
         ttk.Spinbox(bar, from_=0, to=62, increment=2, textvariable=self.vga_var, width=4).pack(side="left", padx=2)
 
         tk.Label(
-            bar, textvariable=self.global_status_var, bg="#0f172a", fg=ACCENT_CYAN,
+            bar, textvariable=self.global_status_var, bg=TROUGH_DARK, fg=ACCENT_CYAN,
             font=("Consolas", 10, "bold"), padx=10, pady=3
         ).pack(side="right", padx=6)
 
@@ -100,13 +105,13 @@ class HackRFSuiteApp(tk.Tk):
         log_frame = ttk.LabelFrame(self, text="COMMAND & TELEMETRY OUTPUT", padding=6)
         log_frame.pack(fill="both", expand=False, padx=8, pady=(2, 6))
 
-        btn_bar = ttk.Frame(log_frame)
-        btn_bar.pack(fill="x", pady=2)
-        color_btn(btn_bar, "Clear Log", lambda: self.log_box.delete("1.0", tk.END), bg="#334155").pack(side="left", padx=4)
+        btn_bar = tk.Frame(log_frame, bg=BG_PANEL)
+        btn_bar.pack(fill="x", pady=(0, 4))
+        color_btn(btn_bar, "Clear Log", lambda: self.log_box.delete("1.0", tk.END), bg=BG_INPUT, fg=FG_TEXT).pack(side="left", padx=2)
 
         self.log_box = ScrolledText(
             log_frame, height=7, font=("Consolas", 9),
-            bg="#0b0f17", fg="#38bdf8", insertbackground=ACCENT_CYAN, relief="flat"
+            bg=TROUGH_DARK, fg=ACCENT_CYAN, insertbackground=ACCENT_CYAN, relief="flat"
         )
         self.log_box.pack(fill="both", expand=True)
 

@@ -27,15 +27,19 @@ class ADSBTracker:
         self.total_valid = 0
 
     def decode_iq_chunk(self, raw_bytes):
-        """Vectorized Mode-S / ADS-B preamble detector and decoder at 2 MSPS."""
+        """Vectorized Mode-S / ADS-B preamble detector with HackRF DC-offset removal."""
         iq = np.frombuffer(raw_bytes, dtype=np.int8).astype(np.float32)
-        mag = np.hypot(iq[0::2], iq[1::2])
-        if len(mag) < 260:
+        if len(iq) < 520:
             return list(self.aircraft.values())
 
+        # Remove HackRF zero-IF DC spike before computing envelope magnitude
+        i_ch = iq[0::2]
+        q_ch = iq[1::2]
+        mag = np.hypot(i_ch - np.mean(i_ch), q_ch - np.mean(q_ch))
+
         noise_floor = float(np.median(mag))
-        thresh = max(noise_floor * 2.2, 5.5)
-        n = len(mag) - 245
+        thresh = max(noise_floor * 2.4, 3.8)
+        n = len(mag) - 246
 
         p0, p2, p7, p9 = mag[0:n], mag[2:n+2], mag[7:n+7], mag[9:n+9]
         p_hi = np.minimum(np.minimum(p0, p2), np.minimum(p7, p9))
@@ -52,17 +56,21 @@ class ADSBTracker:
         for idx in candidates:
             if idx - last_idx < 220:
                 continue
-            data_start = idx + 16
-            s0 = mag[data_start:data_start + 224:2]
-            s1 = mag[data_start + 1:data_start + 224:2]
-            bits = (s0 > s1).astype(np.uint8)
-            df = _bits_to_int(bits[0:5])
-            if df in (17, 18) and _crc24_ok(bits):
-                self.total_valid += 1
-                self._parse_df17(bits, now)
-                last_idx = idx
+            for phase in (0, 1):
+                data_start = idx + 16 + phase
+                if data_start + 224 > len(mag):
+                    break
+                s0 = mag[data_start:data_start + 224:2]
+                s1 = mag[data_start + 1:data_start + 224:2]
+                bits = (s0 > s1).astype(np.uint8)
+                df = _bits_to_int(bits[0:5])
+                if df in (17, 18) and _crc24_ok(bits):
+                    self.total_valid += 1
+                    self._parse_df17(bits, now)
+                    last_idx = idx
+                    break
 
-        stale = [k for k, v in self.aircraft.items() if now - v["last_seen"] > 90]
+        stale = [k for k, v in self.aircraft.items() if now - v["last_seen"] > 300]
         for k in stale:
             del self.aircraft[k]
         return list(self.aircraft.values())

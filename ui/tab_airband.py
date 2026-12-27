@@ -5,8 +5,10 @@ import tkinter as tk
 from tkinter import ttk
 from core.config import SAFE_AMP
 from core.adsb import ADSBTracker
-from ui.theme import color_btn, style_treeview_rows, ACCENT_CYAN, ACCENT_GREEN, ACCENT_RED
-
+from ui.theme import (
+    color_btn, style_treeview_rows, TROUGH_DARK,
+    ACCENT_CYAN, ACCENT_GREEN, ACCENT_RED, ACCENT_BLUE, ACCENT_PURPLE
+)
 
 class AirbandTab(ttk.Frame):
     def __init__(self, parent, runner, on_play_voice=None, shared=None):
@@ -19,28 +21,31 @@ class AirbandTab(ttk.Frame):
         self.proc = None
         self.running = False
         self.tracker = ADSBTracker()
+        self.shared["adsb_tracker"] = self.tracker
         self._build_ui()
 
     def _build_ui(self):
         atc_grp = ttk.LabelFrame(self, text="LOCAL AIRPORT ATC VOICE FREQUENCIES (AM MODE — CLICK TO LISTEN)", padding=8)
         atc_grp.pack(fill="x", pady=4)
+        for col in range(4):
+            atc_grp.columnconfigure(col, weight=1)
 
         atc_channels = [
-            ("Teterboro (TEB) ATIS", "132.85", "#0284c7"),
-            ("Teterboro (TEB) Tower", "119.50", "#0369a1"),
-            ("Teterboro (TEB) Ground", "121.90", "#0369a1"),
-            ("Newark (EWR) ATIS", "115.70", "#0d9488"),
-            ("Newark (EWR) Tower", "118.30", "#0f766e"),
-            ("Newark (EWR) Approach", "127.60", "#0f766e"),
-            ("LaGuardia (LGA) Tower", "118.70", "#4f46e5"),
-            ("NY TRACON Approach", "120.80", "#4338ca"),
+            ("Teterboro (TEB) ATIS", "132.85", ACCENT_BLUE),
+            ("Teterboro (TEB) Tower", "119.50", ACCENT_BLUE),
+            ("Teterboro (TEB) Ground", "121.90", ACCENT_BLUE),
+            ("Newark (EWR) ATIS", "115.70", ACCENT_CYAN),
+            ("Newark (EWR) Tower", "118.30", ACCENT_CYAN),
+            ("Newark (EWR) Approach", "127.60", ACCENT_CYAN),
+            ("LaGuardia (LGA) Tower", "118.70", ACCENT_PURPLE),
+            ("NY TRACON Approach", "120.80", ACCENT_PURPLE),
         ]
         for idx, (label, freq, bg) in enumerate(atc_channels):
             color_btn(atc_grp, f"✈ {label} ({freq} MHz)", lambda f=freq: self._tune_atc(f), bg=bg).grid(
                 row=idx // 4, column=idx % 4, padx=4, pady=3, sticky="ew"
             )
 
-        adsb_grp = ttk.LabelFrame(self, text="LIVE 1090 MHz ADS-B AIRCRAFT RADAR (USES MASTER LNA/VGA ABOVE)", padding=8)
+        adsb_grp = ttk.LabelFrame(self, text="LIVE 1090 MHz ADS-B AIRCRAFT RADAR (SYNCS CALLSIGNS TO AUTO-RECORDER)", padding=8)
         adsb_grp.pack(fill="both", expand=True, pady=6)
 
         bar = ttk.Frame(adsb_grp)
@@ -54,7 +59,7 @@ class AirbandTab(ttk.Frame):
 
         self.count_var = tk.StringVar(value="Aircraft: 0 | Preambles: 0 | Valid Frames: 0")
         tk.Label(
-            bar, textvariable=self.count_var, bg="#0f172a", fg=ACCENT_CYAN,
+            bar, textvariable=self.count_var, bg=TROUGH_DARK, fg=ACCENT_CYAN,
             font=("Consolas", 9, "bold"), padx=8, pady=3
         ).pack(side="right", padx=6)
 

@@ -1,0 +1,372 @@
+[
+  {
+    "freq": 89.9,
+    "callsign": "WKCR",
+    "name": "Columbia University Radio",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-54.3 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 90.7,
+    "callsign": "WFUV",
+    "name": "Fordham Public Radio",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-50.4 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 91.5,
+    "callsign": "WNYE",
+    "name": "NYC Media Public Radio",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-46.4 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 91.7,
+    "callsign": "FM-91.7",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-54.9 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 92.3,
+    "callsign": "WINS-FM",
+    "name": "1010 WINS All News",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-49.3 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 92.9,
+    "callsign": "FM-92.9",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-49.8 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 93.1,
+    "callsign": "WPAT-FM",
+    "name": "93.1 Amor (Spanish)",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-52.2 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 93.9,
+    "callsign": "WNYC-FM",
+    "name": "NY Public Radio / NPR",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-45.5 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 94.3,
+    "callsign": "FM-94.3",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-53.5 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 94.7,
+    "callsign": "WXBK",
+    "name": "94.7 The Block (Classic Hip-Hop)",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-42.6 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 95.3,
+    "callsign": "FM-95.3",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-54.2 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 95.5,
+    "callsign": "WPLJ",
+    "name": "K-LOVE Contemporary",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-45.5 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 96.3,
+    "callsign": "WXNY",
+    "name": "La X 96.3",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-42.5 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 97.1,
+    "callsign": "WQHT",
+    "name": "Hot 97 (Hip-Hop / R&B)",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-44.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 97.9,
+    "callsign": "WSKQ",
+    "name": "Mega 97.9",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-40.2 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 98.7,
+    "callsign": "WEPN-FM",
+    "name": "ESPN New York Sports",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-43.9 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 99.5,
+    "callsign": "WBAI",
+    "name": "Pacifica Radio NYC",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-44.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 99.9,
+    "callsign": "FM-99.9",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-46.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 100.1,
+    "callsign": "FM-100.1",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-46.4 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 100.3,
+    "callsign": "WHTZ",
+    "name": "Z100 Top 40 Hit Music",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-43.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 101.1,
+    "callsign": "WCBS-FM",
+    "name": "Classic Hits 101.1",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-41.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 101.9,
+    "callsign": "WFAN-FM",
+    "name": "WFAN Sports Radio",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-40.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 102.5,
+    "callsign": "FM-102.5",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-49.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 103.1,
+    "callsign": "FM-103.1",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-46.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 103.3,
+    "callsign": "FM-103.3",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-51.2 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 103.5,
+    "callsign": "WKTU",
+    "name": "103.5 KTU Rhythmic AC",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-39.7 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 103.7,
+    "callsign": "FM-103.7",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-50.5 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 104.3,
+    "callsign": "WAXQ",
+    "name": "Q104.3 Classic Rock",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-37.4 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 105.1,
+    "callsign": "WWPR-FM",
+    "name": "Power 105.1",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-36.9 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 105.3,
+    "callsign": "FM-105.3",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-52.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 105.7,
+    "callsign": "FM-105.7",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-54.4 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 105.9,
+    "callsign": "WQXR-FM",
+    "name": "Classical Music NYC",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-49.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 106.5,
+    "callsign": "FM-106.5",
+    "name": "Broadcast FM Station",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-53.6 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 106.7,
+    "callsign": "WLTW",
+    "name": "106.7 Lite FM",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-42.1 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 107.5,
+    "callsign": "WBLS",
+    "name": "107.5 WBLS R&B",
+    "mode": "WFM (Broadcast FM)",
+    "signal": "-43.1 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:07"
+  },
+  {
+    "freq": 132.85,
+    "callsign": "KTEB-ATIS",
+    "name": "Teterboro Airport ATIS",
+    "mode": "AM (Airband)",
+    "signal": "-48.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:03"
+  },
+  {
+    "freq": 162.55,
+    "callsign": "KWO35",
+    "name": "NOAA Weather (NYC / Metro)",
+    "mode": "NFM (Weather / Ham)",
+    "signal": "-38.0 dB",
+    "afc": "+0.0 kHz",
+    "gains": "32/32 dB",
+    "scanned_at": "2026-12-26 19:03"
+  }
+]
